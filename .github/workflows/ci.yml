@@ -1,0 +1,32 @@
+name: Secure CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - feature/ci-pipeline
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  basic-check:
+    name: Basic Repository Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Display project files
+        run: ls -la
+
+      - name: Verify README
+        run: test -f README.md
+
+      - name: Pipeline success
+        run: echo "Basic CI pipeline executed successfully!"
