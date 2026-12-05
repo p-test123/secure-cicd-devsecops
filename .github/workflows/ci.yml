@@ -6,7 +6,6 @@ on:
     branches:
       - main
       - feature/ci-pipeline
-
   pull_request:
     branches:
       - main
@@ -200,7 +199,7 @@ jobs:
 
       - name: Verify application health
         run: |
-          curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://127.0.0.1:5000/health
+          docker exec secure-flask-container python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:5000/health').read().decode())"
       - name: Show container logs if deployment fails
         if: failure()
         run: |
