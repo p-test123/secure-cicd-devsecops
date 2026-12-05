@@ -199,7 +199,17 @@ jobs:
 
       - name: Verify application health
         run: |
-          docker exec secure-flask-container python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:5000/health').read().decode())"
+          for i in {1..30}; do
+            if docker exec secure-flask-container python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=2).read().decode())" 2>/dev/null; then
+              echo "Application is healthy!"
+              exit 0
+            fi
+            echo "Waiting for Flask application... ($i/30)"
+            sleep 2
+          done
+          echo "Application did not become healthy."
+          docker logs secure-flask-container
+          exit 1
       - name: Show container logs if deployment fails
         if: failure()
         run: |
