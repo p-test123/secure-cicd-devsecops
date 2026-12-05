@@ -3,6 +3,7 @@ FROM python:3.10.4-slim
 
 WORKDIR /app
 
+
 RUN useradd -m appuser
 
 COPY requirements.txt .
