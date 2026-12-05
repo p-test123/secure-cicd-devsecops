@@ -1,10 +1,8 @@
-FROM python:3.10-slim
+# TEST FIXTURE - deliberately old base image
+FROM python:3.10.4-slim
 
 WORKDIR /app
 
-RUN apt-get update && apt-get upgrade -y \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
 
 RUN useradd -m appuser
 
