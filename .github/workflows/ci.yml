@@ -206,3 +206,8 @@ jobs:
         run: |
           docker ps -a
           docker logs secure-flask-container
+      - name: Inspect container state
+        if: always()
+        run: |
+          docker inspect secure-flask-container --format '{{json .State}}'
+          docker logs secure-flask-container
