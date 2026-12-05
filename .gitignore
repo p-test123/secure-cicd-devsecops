@@ -2,4 +2,5 @@ pycache/
 *.pyc
 .pytest_cache/
 venv/
+.venv/
 .env
